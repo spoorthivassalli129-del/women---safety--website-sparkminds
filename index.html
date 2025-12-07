@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women Safety App</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="stysle.css">
+</head>
+<body>
+
+<!-- Main Title Box -->
+<div style="background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(20, 20, 20, 0.95)); 
+            border: 3px solid #FFD700; 
+            border-radius: 10px; 
+            padding: 30px; 
+            margin: 20px auto 30px; 
+            width: 90%; 
+            max-width: 800px; 
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+            position: relative;
+            z-index: 1;">
+  <h1 style="margin: 0; font-size: 2.5rem;">WE ARE HERE TO PROTECT YOU</h1>
+  <h2 style="margin: 10px 0 0; font-size: 1.3rem;">Your Safety is Our Priority</h2>
+</div>
+
+<div id="menu" class="menu-grid">
+  <div class="menu-item" id="clickHereBtn" onclick="openEmergency()">
+    <img src="https://img.icons8.com/color/96/sos.png" alt="SOS"/>
+    <span>Emergency Alert</span>
+  </div>
+  <div class="menu-item" id="cameraCaptureBtn" onclick="openCamera()">
+    <img src="https://img.icons8.com/color/96/camera.png" alt="Camera"/>
+    <span>Camera Capture</span>
+  </div>
+  <div class="menu-item" id="volunteerDashboardBtn" onclick="openVolunteer()">
+    <img src="https://img.icons8.com/color/96/user-group-man-man.png" alt="Volunteers"/>
+    <span>Volunteer Dashboard</span>
+  </div>
+  <div class="menu-item" id="saveInfoBtn" onclick="openSavedInfo()">
+    <img src="https://img.icons8.com/color/96/save.png" alt="Save"/>
+    <span>Saved Records</span>
+  </div>
+  <div class="menu-item" id="feedbackBtn" onclick="openFeedback()">
+    <img src="https://img.icons8.com/color/96/feedback.png" alt="Feedback"/>
+    <span>Feedback</span>
+  </div>
+</div>
+
+<div id="map"></div>
+
+<!-- Click Here Section -->
+<section id="clickOptionArea">
+  <h2>Emergency Alert System</h2>
+  <button class="optionBtn" id="tapHereBtn">TAP HERE</button>
+  <div id="clickOptions" style="display:none; text-align:center;">
+    <button class="circleOption" onclick="startEmergency()">Going<br>Alone</button>
+    <button class="circleOption" onclick="startEmergency()">Uncomfortable<br>Insecure</button>
+    <button class="circleOption" onclick="startEmergency()">Someone<br>Following</button>
+  </div>
+  <div id="countdownArea" style="display:none; text-align:center;">
+    <p>Countdown: <span id="countdown">10</span> seconds</p>
+    <button class="optionBtn" id="safeBtn">I am Safe</button>
+    <button class="optionBtn" id="sendNowBtn">Send Now</button>
+  </div>
+  <video id="videoPreview" autoplay muted style="display:none;"></video>
+  <div id="messagesDiv"></div>
+  <button class="backBtn" onclick="goBackHome()">Back to Home</button>
+</section>
+
+<!-- Camera Capture Section -->
+<section id="cameraArea">
+  <h2>Camera Captures</h2>
+  <div id="cameraList"></div>
+  <button class="backBtn" onclick="goBackHome()">Back to Home</button>
+</section>
+
+<!-- Volunteer Dashboard Section -->
+<section id="volunteerArea">
+  <h2>Volunteer Registration</h2>
+  <input type="text" id="volName" placeholder="Enter Full Name">
+  <input type="email" id="volEmail" placeholder="Enter Email Address">
+  <input type="text" id="volPhone" placeholder="Enter Phone Number">
+  <input type="text" id="volID" placeholder="Enter ID Card Number">
+  
+  <div class="button-group">
+    <button class="optionBtn" id="saveVolunteerBtn">Register Volunteer</button>
+    <button class="backBtn" onclick="goBackHome()">Back to Home</button>
+  </div>
+  
+  <h2 style="margin-top: 30px;">Registered Volunteers</h2>
+  <div id="volunteerList"></div>
+</section>
+
+<!-- Saved Info Section -->
+<section id="savedInfoArea">
+  <h2>Emergency Records</h2>
+  <div id="savedInfoList"></div>
+  <button class="backBtn" onclick="goBackHome()">Back to Home</button>
+</section>
+
+<!-- Feedback Section -->
+<section id="feedbackArea">
+  <h2>Your Feedback Matters</h2>
+  <textarea id="feedbackInput" rows="4" placeholder="Share your experience with us..."></textarea>
+  <div class="starRating">
+    <span data-value="1" onclick="selectStar(1)">&#9733;</span>
+    <span data-value="2" onclick="selectStar(2)">&#9733;</span>
+    <span data-value="3" onclick="selectStar(3)">&#9733;</span>
+    <span data-value="4" onclick="selectStar(4)">&#9733;</span>
+    <span data-value="5" onclick="selectStar(5)">&#9733;</span>
+  </div>
+  
+  <div class="button-group">
+    <button class="optionBtn" id="saveFeedbackBtn">Submit Feedback</button>
+    <button class="backBtn" onclick="goBackHome()">Back to Home</button>
+  </div>
+  
+  <h2 style="margin-top: 30px;">Submitted Feedback</h2>
+  <div id="feedbackList"></div>
+</section>
+
+<!-- Load Leaflet first, then our script -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// Simple inline script to test if JavaScript is working
+console.log('Page loaded!');
+window.onload = function() {
+  console.log('Window loaded!');
+};
+</script>
+<script src="script.js"></script>
+</body>
+</html>
